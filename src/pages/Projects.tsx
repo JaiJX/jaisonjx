@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, BookOpen, Bot, Search } from 'lucide-react'
+import { ArrowUpRight, BookOpen, Bot, Headset, Search } from 'lucide-react'
 
 import PageShell, { PageHeader } from '@/components/PageShell.tsx'
 import Reveal from '@/components/Reveal.tsx'
@@ -83,6 +83,7 @@ function BookTracker() {
 
 const bookFinderTags = ['React', 'TypeScript', 'Google Books API', 'Vite']
 const laserRobotTags = ['Robotics', 'Hardware', 'Electronics']
+const helpDeskTags = ['React', 'Neon', 'Clerk', 'Sentry']
 const laserRobotNotesUrl =
   'https://app.notion.com/p/Laser-Engraving-Project-Details-and-Progress-3f773b2c49d880cd8456f889d29a18a6'
 
@@ -178,6 +179,44 @@ export default function Projects() {
               aria-hidden
             >
               <Bot className="size-7" />
+            </span>
+          </CardHeader>
+        </Card>
+      </Reveal>
+
+      <Reveal className="mt-8">
+        <Card>
+          <CardHeader className="flex-row items-start justify-between gap-5">
+            <div>
+              <div className="mb-2 flex flex-wrap items-center gap-3">
+                <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-accent">
+                  P-003
+                </p>
+                <Badge>
+                  <span className="blink inline-block size-1.5 bg-primary-foreground" aria-hidden />
+                  In progress
+                </Badge>
+              </div>
+              <h2 className="display text-2xl text-ink md:text-3xl">HRA Help Desk</h2>
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink-soft/85">
+                An IT help desk site with help articles sorted by category and an
+                AI assistant that only answers IT questions. Sign-in works with
+                Google, Microsoft or email with two-factor codes, and admins get
+                their own page. Article search and PDF uploads are next.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {helpDeskTags.map((t) => (
+                  <Badge key={t} variant="outline">
+                    {t}
+                  </Badge>
+                ))}
+              </div>
+            </div>
+            <span
+              className="hidden size-14 shrink-0 items-center justify-center border border-primary/30 bg-primary/10 text-accent clip-corner-sm sm:flex"
+              aria-hidden
+            >
+              <Headset className="size-7" />
             </span>
           </CardHeader>
         </Card>
